@@ -1,0 +1,12 @@
+name: FESolve
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - scipy<=1.15
+  - numpy
+  - numba
+  - pyvista
+  - pip
+  - pip:
+      - icosphere
