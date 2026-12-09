@@ -36,7 +36,6 @@ def main():
     plt.legend(fontsize=14)
     plt.grid(True, which="both", linestyle="--", alpha=0.6)
     plt.tight_layout()
-    plt.show()
     plt.savefig("figures//convergence_plot.png")
 
     err_vec = np.abs(sim["u"] - sim["u_ex"])
