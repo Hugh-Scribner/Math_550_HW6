@@ -25,15 +25,22 @@ def main():
         dx[n] = min(pdist(sim["V"]))
         err[n] = np.sqrt(del_u.T @ sim["M"] @ del_u)
 
-    plt.figure()
-    plt.loglog(dx,err, '-x')
-    plt.plot(dx, dx**2, '-r')
+    plt.figure(figsize=(8, 6))
+    plt.loglog(dx, err, '-xk', label="FE error")
+    plt.loglog(dx, dx**2, '--r', label="Quadratic Reference")
+    plt.xlabel("Step Size", fontsize=16)
+    plt.ylabel("Absolute Error", fontsize=16)
+    plt.title("Convergence Plot for FE Laplace Solver", fontsize=18)
+    plt.xticks(fontsize=14)
+    plt.yticks(fontsize=14)
+    plt.legend(fontsize=14)
+    plt.grid(True, which="both", linestyle="--", alpha=0.6)
+    plt.tight_layout()
     plt.show()
+    plt.savefig("figures//convergence_plot.png")
 
     err_vec = np.abs(sim["u"] - sim["u_ex"])
     pv_visualize_boundary(sim["V"],sim["F"],err_vec, show_edges=True)
-
-    print(err)
 
     return 0
 
@@ -103,7 +110,7 @@ def getFEMats(V,F):
 def cart2Sphere(x,y,z):
     # This function will dis is Rho is zero
     rho = np.sqrt(x**2 + y**2 + z**2)
-    phi = np.atan(y/x)
+    phi = np.atan2(y,x)
     theta = np.acos(z / rho) 
     return rho, phi, theta
 
