@@ -78,8 +78,28 @@
     \end{tcolorbox}
     
     \textbf{Solution:}\\
-        Disclaimer: Code for this section was written using claude sonnet on medium thinking.
+        Disclaimer: Code for this section was written using Claude Sonnet on medium thinking.
 
-        
+        The eigen functions of the Laplace equation on a sphere are referred to as spherical harmonics. A preconditioner I am working with in my research uses a truncated SVD calculation, and I've been told my error plots resemble spherical harmonics:
+
+            \begin{figure}[H]
+                \begin{centering}
+                    \centering
+                        \includegraphics[scale=.5]{figures/harmoic_error.png}
+                        \caption{Error plot from preconditioner research project.}
+                \end{centering}
+            \end{figure}
+
+        So given the chance, I thought I would explore what spherical harmonics look like and see if they resemble my error plots. We can get approximations to the sphereical harmoic functions by taking the eigen vectors of the Finite element system. Selecting a couple of the eigen vectors we get the following plot.
+
+            \begin{figure}[H]
+                \begin{centering}
+                    \centering
+                        \includegraphics[scale=.07]{figures/harmonics_grid.png}
+                        \caption{Eigenvectors of the finite element matrix.}
+                \end{centering}
+            \end{figure}
+
+        Notably, the spherical harmoic corresponding to I=7 does resemble the error in my research project!
 
 \end{document}
